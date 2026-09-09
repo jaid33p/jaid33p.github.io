@@ -55,13 +55,24 @@ function ProjectCard({ project, delay }: { project: Project; delay: number }) {
         ))}
       </div>
 
-      <a href={project.githubUrl} target="_blank" rel="noopener noreferrer"
-        style={{ fontSize: '0.82rem', color: pal.color, textDecoration: 'none', fontWeight: 500, transition: 'opacity 0.2s' }}
-        onMouseEnter={(e) => (e.currentTarget.style.opacity = '0.65')}
-        onMouseLeave={(e) => (e.currentTarget.style.opacity = '1')}
-      >
-        View on GitHub ↗
-      </a>
+      <div style={{ display: 'flex', gap: '1.1rem', flexWrap: 'wrap' }}>
+        <a href={project.githubUrl} target="_blank" rel="noopener noreferrer"
+          style={{ fontSize: '0.82rem', color: pal.color, textDecoration: 'none', fontWeight: 500, transition: 'opacity 0.2s' }}
+          onMouseEnter={(e) => (e.currentTarget.style.opacity = '0.65')}
+          onMouseLeave={(e) => (e.currentTarget.style.opacity = '1')}
+        >
+          {project.isPrivate ? 'Private repo — view profile ↗' : 'View on GitHub ↗'}
+        </a>
+        {project.liveUrl && (
+          <a href={project.liveUrl} target="_blank" rel="noopener noreferrer"
+            style={{ fontSize: '0.82rem', color: C.text2, textDecoration: 'none', fontWeight: 500, transition: 'opacity 0.2s' }}
+            onMouseEnter={(e) => (e.currentTarget.style.opacity = '0.65')}
+            onMouseLeave={(e) => (e.currentTarget.style.opacity = '1')}
+          >
+            Live demo ↗
+          </a>
+        )}
+      </div>
     </div>
   );
 }

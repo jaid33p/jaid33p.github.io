@@ -8,14 +8,35 @@ const iconMap: Record<SocialLink['icon'], string> = {
   email: '✉️', linkedin: '💼', github: '🐙', phone: '📞',
 };
 
+// Formspree endpoint — create a form at https://formspree.io and drop its
+// id here (e.g. 'https://formspree.io/f/abcdwxyz').
+const FORM_ENDPOINT = 'https://formspree.io/f/mqpkwyqv';
+
+type Status = 'idle' | 'sending' | 'sent' | 'error';
+
 export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', message: '' });
+  const [status, setStatus] = useState<Status>('idle');
   const { ref, inView } = useInView('-40px');
 
-  const handleSubmit = () => {
-    const subject = encodeURIComponent(`Portfolio inquiry from ${form.name}`);
-    const body = encodeURIComponent(`Hi Jaideep,\n\n${form.message}\n\nFrom: ${form.name}\nEmail: ${form.email}`);
-    window.location.href = `mailto:jaideep.lallar@gmail.com?subject=${subject}&body=${body}`;
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setStatus('sending');
+    try {
+      const res = await fetch(FORM_ENDPOINT, {
+        method: 'POST',
+        headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+        body: JSON.stringify(form),
+      });
+      if (res.ok) {
+        setStatus('sent');
+        setForm({ name: '', email: '', message: '' });
+      } else {
+        setStatus('error');
+      }
+    } catch {
+      setStatus('error');
+    }
   };
 
   const inputStyle: React.CSSProperties = {
@@ -76,17 +97,20 @@ export default function Contact() {
         </div>
 
         {/* Right form */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+        <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
           {(['name', 'email'] as const).map((field) => (
             <div key={field} style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
-              <label style={{ fontSize: '0.75rem', color: C.text3, fontWeight: 500, letterSpacing: '0.06em', textTransform: 'uppercase' }}>
+              <label htmlFor={`contact-${field}`} style={{ fontSize: '0.75rem', color: C.text3, fontWeight: 500, letterSpacing: '0.06em', textTransform: 'uppercase' }}>
                 {field === 'name' ? 'Your name' : 'Email address'}
               </label>
               <input
+                id={`contact-${field}`}
+                name={field}
                 type={field === 'email' ? 'email' : 'text'}
                 placeholder={field === 'name' ? 'Alex Chen' : 'alex@company.com'}
                 value={form[field]}
                 onChange={(e) => setForm((p) => ({ ...p, [field]: e.target.value }))}
+                required
                 style={inputStyle}
                 onFocus={(e) => { e.currentTarget.style.borderColor = C.accent; e.currentTarget.style.boxShadow = `0 0 0 3px ${C.accentLt}`; }}
                 onBlur={(e)  => { e.currentTarget.style.borderColor = C.border2; e.currentTarget.style.boxShadow = 'none'; }}
@@ -94,29 +118,42 @@ export default function Contact() {
             </div>
           ))}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
-            <label style={{ fontSize: '0.75rem', color: C.text3, fontWeight: 500, letterSpacing: '0.06em', textTransform: 'uppercase' }}>Message</label>
-            <textarea rows={5} placeholder="Tell me about the role or just say hello…"
+            <label htmlFor="contact-message" style={{ fontSize: '0.75rem', color: C.text3, fontWeight: 500, letterSpacing: '0.06em', textTransform: 'uppercase' }}>Message</label>
+            <textarea id="contact-message" name="message" rows={5} placeholder="Tell me about the role or just say hello…"
               value={form.message}
               onChange={(e) => setForm((p) => ({ ...p, message: e.target.value }))}
+              required
               style={{ ...inputStyle, resize: 'none' }}
               onFocus={(e) => { e.currentTarget.style.borderColor = C.accent; e.currentTarget.style.boxShadow = `0 0 0 3px ${C.accentLt}`; }}
               onBlur={(e)  => { e.currentTarget.style.borderColor = C.border2; e.currentTarget.style.boxShadow = 'none'; }}
             />
           </div>
-          <button onClick={handleSubmit} style={{
-            display: 'inline-flex', alignItems: 'center', gap: 8, alignSelf: 'flex-start',
-            padding: '0.72rem 1.6rem', borderRadius: 8, fontSize: '0.9rem',
-            fontWeight: 500, background: C.accent, color: '#fff',
-            border: 'none', cursor: 'pointer',
-            boxShadow: '0 2px 12px rgba(74,158,186,0.3)',
-            transition: 'all 0.2s',
-          }}
-          onMouseEnter={(e) => { e.currentTarget.style.background = C.accent2; e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = '0 6px 20px rgba(74,158,186,0.35)'; }}
-          onMouseLeave={(e) => { e.currentTarget.style.background = C.accent; e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 2px 12px rgba(74,158,186,0.3)'; }}
-          >
-            ↗ Send message
-          </button>
-        </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+            <button type="submit" disabled={status === 'sending'} style={{
+              display: 'inline-flex', alignItems: 'center', gap: 8, alignSelf: 'flex-start',
+              padding: '0.72rem 1.6rem', borderRadius: 8, fontSize: '0.9rem',
+              fontWeight: 500, background: C.accent, color: '#fff',
+              border: 'none', cursor: status === 'sending' ? 'default' : 'pointer',
+              opacity: status === 'sending' ? 0.7 : 1,
+              boxShadow: '0 2px 12px rgba(74,158,186,0.3)',
+              transition: 'all 0.2s',
+            }}
+            onMouseEnter={(e) => { e.currentTarget.style.background = C.accent2; e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = '0 6px 20px rgba(74,158,186,0.35)'; }}
+            onMouseLeave={(e) => { e.currentTarget.style.background = C.accent; e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 2px 12px rgba(74,158,186,0.3)'; }}
+            >
+              {status === 'sending' ? 'Sending…' : '↗ Send message'}
+            </button>
+            {status === 'sent' && (
+              <span style={{ fontSize: '0.85rem', color: C.teal }} role="status">Thanks — I'll get back to you soon.</span>
+            )}
+            {status === 'error' && (
+              <span style={{ fontSize: '0.85rem', color: '#e08a8a' }} role="status">
+                Something went wrong — email me directly at{' '}
+                <a href="mailto:jaideep.lallar@gmail.com" style={{ color: '#e08a8a' }}>jaideep.lallar@gmail.com</a>.
+              </span>
+            )}
+          </div>
+        </form>
       </div>
     </section>
   );

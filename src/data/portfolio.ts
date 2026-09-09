@@ -50,7 +50,7 @@ export const projects: Project[] = [
     description:
       'An AI-powered music recommendation app using the Google Gemini 2.0 LLM API to match songs to your mood. Built with a React frontend and Python backend, demonstrating hands-on LLM integration and natural language understanding for personalized recommendations.',
     stack: ['React', 'Python', 'Gemini 2.0 API', 'LLM Integration'],
-    githubUrl: 'https://github.com/jaid33p',
+    githubUrl: 'https://github.com/jaid33p/song-vibe-matcher',
     icon: '🎵',
     accentColor: 'blue',
   },
@@ -60,6 +60,7 @@ export const projects: Project[] = [
       'A microservices-based job search platform built with Java and Spring Boot, featuring real-time updates via WebSockets and containerized deployment with Docker. Demonstrates distributed systems design, service orchestration, and event-driven architecture at scale.',
     stack: ['Java', 'Spring Boot', 'WebSockets', 'Docker', 'Microservices'],
     githubUrl: 'https://github.com/jaid33p',
+    isPrivate: true,
     icon: '⚙️',
     accentColor: 'teal',
   },

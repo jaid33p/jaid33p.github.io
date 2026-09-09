@@ -13,6 +13,7 @@ export interface Project {
   stack: string[];
   githubUrl: string;
   liveUrl?: string;
+  isPrivate?: boolean;
   icon: string;
   accentColor: 'blue' | 'teal';
 }

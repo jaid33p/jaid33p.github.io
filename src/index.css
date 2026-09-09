@@ -19,11 +19,20 @@ body {
 
 @media (max-width: 768px) {
   .hero-grid    { grid-template-columns: 1fr !important; }
-  .hero-right   { display: none !important; }
+  .hero-right   { max-width: 380px; margin: 0 auto; }
   .contact-grid { grid-template-columns: 1fr !important; }
   .nav-desktop  { display: none !important; }
 }
 @media (min-width: 769px) {
   .nav-mobile-toggle { display: none !important; }
   .nav-mobile-menu   { display: none !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
 }

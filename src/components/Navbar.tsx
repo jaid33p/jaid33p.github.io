@@ -59,6 +59,17 @@ export default function Navbar() {
             </li>
           ))}
           <li>
+            <a href="/resume.pdf" download style={{
+              color: C.text2, textDecoration: 'none', fontSize: '0.875rem',
+              fontWeight: 400, transition: 'color 0.2s',
+            }}
+            onMouseEnter={(e) => (e.currentTarget.style.color = C.text)}
+            onMouseLeave={(e) => (e.currentTarget.style.color = C.text2)}
+            >
+              Resume
+            </a>
+          </li>
+          <li>
             <a href="#contact" onClick={(e) => go(e, '#contact')} style={{
               background: C.accent, color: '#fff', padding: '0.4rem 1.1rem',
               borderRadius: 6, fontWeight: 500, fontSize: '0.875rem',
@@ -90,6 +101,9 @@ export default function Navbar() {
               {item.label}
             </a>
           ))}
+          <a href="/resume.pdf" download style={{ color: C.text2, textDecoration: 'none' }}>
+            Resume
+          </a>
           <a href="#contact" onClick={(e) => go(e, '#contact')}
             style={{ color: C.accent, textDecoration: 'none', fontWeight: 500 }}>
             Contact

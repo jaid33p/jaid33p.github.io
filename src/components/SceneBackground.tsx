@@ -215,6 +215,12 @@ export default function SceneBackground() {
       targetRot.current.set(o.id, o.baseRot);
     });
 
+    // Respect the user's motion preference — skip the perpetual scroll-driven
+    // rotation loop entirely and leave icons static at their base rotation.
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+
     // Lerp loop — runs every frame, smoothly chases target rotation
     const loop = () => {
       groupRefs.current.forEach((g, id) => {

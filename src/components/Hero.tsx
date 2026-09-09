@@ -110,6 +110,19 @@ export default function Hero() {
               Get in touch
             </button>
 
+            <a href="/resume.pdf" download style={{
+              display: 'inline-flex', alignItems: 'center', gap: 7,
+              padding: '0.72rem 1.4rem', borderRadius: 8, fontSize: '0.9rem',
+              fontWeight: 500, background: 'transparent', color: C.text2,
+              border: `1px solid ${C.border2}`, textDecoration: 'none',
+              transition: 'all 0.2s',
+            }}
+            onMouseEnter={(e) => { e.currentTarget.style.background = C.surface2; e.currentTarget.style.color = C.text; e.currentTarget.style.transform = 'translateY(-2px)'; }}
+            onMouseLeave={(e) => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.color = C.text2; e.currentTarget.style.transform = 'translateY(0)'; }}
+            >
+              Download Resume ↓
+            </a>
+
             {[
               { label: 'GitHub ↗',   href: 'https://github.com/jaid33p' },
               { label: 'LinkedIn ↗', href: 'https://www.linkedin.com/in/jaideep-singh99/' },
